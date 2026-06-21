@@ -1,0 +1,109 @@
+<div class="row">
+    <div class="col-md-8 offset-md-2">
+    <mat-card>
+            <form #studentform="ngForm" (ngSubmit)="studentfor1m()">
+            <h1 class="text-center">Student Form</h1>
+            <div class="form-group">
+                <label for="Fullname">Fullname</label>
+                <input type="text" class="form-control" #Fullname="ngModel" ngModel name="Fullname" required >
+                <strong class="text-danger" *ngIf="Fullname.touched && Fullname.hasError('required')">
+                    This Field are mandatory !!!
+                </strong>
+            </div>
+
+             <div class="form-group">
+                <label for="email">email</label>
+                <input type="text" class="form-control" pattern="^[a-zA-Z0-9._%+-]+@[a-z0-9.-]+\.[a-z]{2,4}$" #email="ngModel" ngModel name="email" required >
+                <strong class="text-danger" *ngIf="email.touched && email.hasError('required')">
+                    This Field are mandatory !!!
+                </strong>
+
+                <strong class="text-danger" *ngIf="email.dirty && email.hasError('required')">
+                    This Field are mandatory !!!
+                </strong>
+
+                 <strong class="text-danger" *ngIf="email.dirty && email.hasError('pattern')">
+                    pls enter valid email id
+                </strong>
+            </div>
+
+               <div class="form-group">
+                <label for="mobile">mobile</label>
+                <input type="text" class="form-control" pattern="^[6-9][0-9]{9}$" maxlength="10"
+              #mobile="ngModel" ngModel name="mobile" required >
+                <strong class="text-danger" *ngIf="mobile.touched && mobile.hasError('required')">
+                    This Field are mandatory !!!
+                </strong>
+
+                <ng-container *ngIf="mobile.dirty">
+                     <strong class="text-danger"  *ngIf="mobile.hasError('pattern')">
+                    pls enter valid Mobile number
+                </strong>
+
+                   <strong class="text-danger"  *ngIf="mobile.hasError('maxlength')">
+                    pls enter only 10 Mobile number
+                </strong>
+                </ng-container>
+
+                
+            </div>
+
+
+            <div class="form-group">
+                <label for="gender" style="opacity: 1;">Gender</label>
+                <br>
+                <label [for]="gen"   *ngFor="let gen of gendrerArr">
+                  <input type="radio" required class="ml-2" [id]="gen"  #gender="ngModel" ngModel name="gender" [value]="gen">
+                  {{gen}}
+                </label>
+                <strong class="text-danger" *ngIf="studentform.submitted &&!studentform.controls['gender'].valid">
+                    this field are mandatory
+                </strong>
+                
+               
+            </div>
+
+            <div class="form-group">
+                <label for="Course">Course</label>
+                  <select name="Course" ngModel #Course="ngModel" required class="form-control" id="">
+                    <option value="Angular dev">Angular dev</option>
+                    <option value="Fullstack dev">Fullstack dev</option>
+                    <option value="Software dev">Software dev</option>
+
+                    
+                  </select>
+                <strong class="text-danger" *ngIf="Course.touched && Course.hasError('required')">
+                    This field are mandatory
+                </strong>
+                 
+            </div>
+
+            <div class="form-group">
+                <label for="Address">Address</label>
+                <textarea rows="2" required class="form-control" name="Address" ngModel #Address="ngModel"></textarea>
+            <strong class="text-danger" *ngIf="Address.touched && Address.hasError('required')">
+                    This field are mandatory
+                </strong>
+           
+            </div>
+
+             <div class="form-group">
+                 <input type="checkbox" required ngModel name="Terms" #Terms="ngModel">
+            
+                <label for="Terms & condition">Terms & condition</label>
+                 
+               <div class="text-danger" *ngIf="Terms.touched && Terms.hasError('required')">
+                   Accept term & condition
+                </div>
+            
+                <!-- <strong class="text-danger" *ngIf="studentform.submitted && !studentform.controls['Terms'].valid">
+                   Accept term & condition
+                </strong> -->
+           
+            </div>
+       <button mat-raised-button  color="accent" class="w-100">Register</button>
+
+        </form>
+    </mat-card>
+    </div>
+</div>

@@ -1,0 +1,62 @@
+<div class="row">
+    <div class="col-md-8 offset-md-2">
+        <mat-card>
+            <form #ecommerce="ngForm" (ngSubmit)="onsubmit()">
+            <h1 class="text-center">E-commerce product review</h1>
+              <div class="form-group">
+                <label for="CustomerName">CustomerName</label>
+                <input type="text" class="form-control" name="CustomerName" required ngModel #CustomerName="ngModel">
+               <strong class="text-danger" *ngIf="CustomerName.touched &&CustomerName.hasError('required')">This field are mandatory</strong>
+            </div>
+
+             <div class="form-group">
+                <label for="productname">productName</label>
+                <input type="text" class="form-control" name="productname" required ngModel #productname="ngModel">
+               <strong class="text-danger" *ngIf="productname.touched &&productname.hasError('required')">This field are mandatory</strong>
+            </div>
+
+               <div class="form-group">
+                <label for="rating" style="opacity: 1;">Rating</label>
+                <br>
+                <label for="Rating"  *ngFor="let rn of ratingArr">
+                  <input type="radio" class="m-1" [value]="rn"  name="Rating" required ngModel #Rating="ngModel">
+                  {{rn}}
+                </label>
+                
+                  <strong class="text-danger" *ngIf="ecommerce.submitted &&!ecommerce.controls['Rating'].valid">This field are mandatory</strong>
+           
+               
+              
+            </div>
+
+            <div class="form-group">
+                <label for="ReviewTitle">Review Title</label>
+                <input type="text" class="form-control" minlength="5" required name="ReviewTitle" ngModel #ReviewTitle="ngModel">
+        <strong class="text-danger" *ngIf="ReviewTitle.touched &&ReviewTitle.hasError('required')">
+            This field are required
+        </strong>
+
+     <strong class="text-danger" *ngIf="ReviewTitle.dirty && ReviewTitle.hasError('minlength')">
+        Review the minimum 5 char ctore
+     </strong>
+
+            </div>
+
+            <div class="form-group">
+                <label for="Description">Description</label>
+                <textarea rows="2" class="form-control" name="Description" required minlength="30" ngModel #Description="ngModel"></textarea>
+               <strong class="text-danger" *ngIf="Description.touched && Description.hasError('required')">
+                this field are mandatory
+               </strong>
+
+               <strong class="text-danger" *ngIf="Description.dirty && Description.hasError('minlength')">
+                Plz enter Description minimum 30 charactore !!
+               </strong>
+            </div>
+
+            <button class="w-100" mat-raised-button color="accent">Submit</button>
+            </form>
+           
+        </mat-card>
+    </div>
+</div>
